@@ -37,9 +37,10 @@ h3 img{width:26px;height:26px;object-fit:contain}
 #tools{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:12px 0}#tools strong{font-size:21px}#filter{font-size:14px}#filter[aria-pressed=true]{background:#181719;color:#ff91c6}
 @media(max-width:800px){#tabs button{flex-direction:column;gap:4px}aside{background-size:auto 100%;min-height:165px}aside div{width:55%}}
 @media(max-width:580px){main{padding:0 10px 40px}header{gap:6px}header strong{font-size:13px;letter-spacing:1px}header img{width:34px;height:38px}header button{font-size:13px;padding:7px 10px}#sync{font-size:11px}aside{min-height:145px;padding:15px 12px;background-size:130% auto;background-position:right bottom}aside div{width:53%}aside h1{font-size:24px}aside small{font-size:10px}#count{font-size:13px}#tabs{gap:4px}#tabs button{font-size:13px;padding:10px 0;border-radius:12px}#tabs em{font-size:11px}.dial{width:45px;height:45px}.dial b{font-size:12px}#tools strong{font-size:18px}#filter{font-size:13px;padding:8px}#weather{margin:8px 0}}
+#editTitle{background:none;color:white;font:inherit;letter-spacing:inherit;line-height:1.1;text-align:left;border:0;padding:0;overflow-wrap:anywhere;max-width:100%}#editTitle:hover,#editTitle:focus-visible{color:#ff94c8}#editTitle span:last-child{font:600 14px system-ui;letter-spacing:0;color:#ff94c8;white-space:nowrap;display:inline-block}#weekPreview{display:block;background:#ffe3f1;padding:12px;border-radius:12px;margin:12px 0;font-weight:700}#saveTitle{background:#171618;color:white}#count{font-size:15px}
 </style></head><body><main>
 <header><strong><img src="/Graphics/PackRatwithLuggage.png" alt="">Pack <span>Rat</span></strong><span id="sync" role="status">Connecting…</span><button id="dates">Dates</button></header>
-<aside><div><small id="range"></small><h1 id="headline"></h1><div id="count" style="width:100%"></div><progress id="bar" value="0" max="100"></progress></div></aside><nav id="tabs" aria-label="Filter packing progress"></nav>
+<aside><div><small id="range"></small><h1><button id="editTitle" type="button"><span id="headline"></span> <span>✎ Edit</span></button></h1><div id="count" style="width:100%"></div><progress id="bar" value="0" max="100"></progress></div></aside><nav id="tabs" aria-label="Filter packing progress"></nav>
 <section id="alert"></section><div id="weather"><div><div><b id="place"></b><div id="now"></div></div><button id="destination">Change ZIP</button></div><div id="days"></div><div><button id="updated" title="Refresh weather"></button><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div></div><div id="tools"><strong id="scope"></strong><button id="filter">Show unpacked only</button></div><div id="grid"></div>
 <footer><button id="restore" hidden>Skipped items</button><button id="old">Previous trip lists</button></footer><div id="history" hidden></div>
 <dialog id="modal"></dialog></main>
@@ -77,12 +78,13 @@ function render(){
  const subset=k=>active.filter(i=>k==='all'||(k==='shared'?!labels[i.id.split('-')[0]]:i.id.startsWith(k+'-')));
  const stats=k=>{const a=subset(k),n=a.filter(i=>i.checked).length;return {total:a.length,n,p:a.length?Math.round(n*100/a.length):0}};
  const current=stats(tab);
- $('headline').textContent=tab==='all'?'Weekend bags':tab==='shared'?'Shared packing':labels[tab]+'’s bag';
+ $('headline').textContent=tripName();
+ document.title=tripName()+' • Pack Rat';
  $('scope').textContent=tab==='all'?'All checklists':tab==='shared'?'Shared lists':labels[tab]+'’s list';
  $('filter').setAttribute('aria-pressed',String(only));
  const day=new Date(week),fmt={month:'short',day:'numeric',timeZone:'UTC'};
  $('range').textContent=day.toLocaleDateString('en-US',fmt)+' – '+new Date(+day+172800000).toLocaleDateString('en-US',{...fmt,year:'numeric'});
- $('count').textContent=current.total?current.n+' of '+current.total+' packed · '+(current.n===current.total?'All set!':(current.total-current.n)+' left'):'No items';
+ $('count').textContent=(tab==='all'?'':labels[tab]+' · ')+(current.total?current.n+' of '+current.total+' packed · '+(current.n===current.total?'All set!':(current.total-current.n)+' left'):'No items');
  $('bar').value=current.p;
   $('alert').innerHTML=active.filter(i=>!i.checked&&/^(door-egg|trip-tax)/.test(i.id)).map(i=>'<button data-go="'+i.id.split('-')[0]+'">'+(i.id.startsWith('door')?'Grab last · ':'Bring · ')+esc(i.label)+' ↗</button>').join('');
  $('restore').hidden=!rows.some(i=>i.hidden);
@@ -148,9 +150,25 @@ document.onclick=e=>{
 };
 $('filter').onclick=()=>{only=!only;$('filter').textContent=only?'Show all items':'Show unpacked only';render()};
 $('restore').onclick=()=>show('<strong>Tap to restore</strong><br>'+Object.entries(lists()).map(([k,a])=>a.filter(i=>i.hidden).map(i=>'<button data-undo="'+i.id+'">'+names[k]+' · '+esc(i.label)+'</button>').join('')).join(''));
+function tripName(){return data['trip-title']?.label||(week==='2026-12-18'?'Cumberland Cookie Weekend':'Weekend getaway')}
+$('editTitle').onclick=()=>{
+ show('<strong>Rename this weekend</strong><p>'+esc($('range').textContent)+' · Everyone on this list will see the name.</p><label>Trip name<input id="tripName" maxlength="64"></label><button id="saveTitle">Save title</button>');
+ const input=$('tripName'),button=$('saveTitle');
+ input.value=tripName();input.focus();input.select();
+ input.oninput=()=>button.disabled=!input.value.trim();
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)button.click()};
+ button.onclick=()=>{const label=input.value.trim();if(!label)return;modal.close();if(label!==tripName())save({id:'trip-title',label})}
+};
+function weekendPreview(date){
+ const first=Date.parse(friday(date)),fmt={weekday:'short',month:'short',day:'numeric',timeZone:'UTC'};
+ return new Date(first).toLocaleDateString('en-US',fmt)+' – '+new Date(first+172800000).toLocaleDateString('en-US',{...fmt,year:'numeric'})
+}
 $('dates').onclick=()=>{
  if(busy)return alert('Please wait for saving to finish.');
- show('<strong>Choose a weekend</strong><p>Pick any day in the week. Each Friday–Sunday has its own shared list. Winter gear appears October through April.</p><input id="date" type="date" min="2000-01-03" max="2099-12-31" value="'+week+'"> <button id="open">Open</button>');
+ show('<strong>Choose a weekend</strong><p>Pick any day from Monday through Sunday to see that week’s weekend. Opening another list keeps your current progress saved.</p><label>Choose a date<br><input id="date" type="date" min="2000-01-03" max="2099-12-31" value="'+week+'"></label><output id="weekPreview" aria-live="polite"></output><button id="open">Open weekend</button>');
+ const field=$('date');
+ field.oninput=()=>{const ok=field.value&&field.validity.valid;$('weekPreview').textContent=ok?weekendPreview(field.value):'Choose a valid date';$('open').disabled=!ok};
+ field.oninput();
  $('open').onclick=()=>{let i=$('date');if(!i.value||!i.validity.valid)return;week=friday(i.value);data={};modal.close();statusMsg('Connecting…');render();refresh()}
 };
 $('old').onclick=async()=>{
