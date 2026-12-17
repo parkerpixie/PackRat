@@ -4,10 +4,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4fa;color:#241b33;font:16px/1.4 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:0 16px 60px}header,aside,section,nav,.row,summary,form{display:flex;align-items:center;gap:10px}header,aside,section,summary{justify-content:space-between}header{padding:18px 0}strong,h1,h2{letter-spacing:-.045em}strong{font-size:24px}button,input{font:inherit;color:inherit;border:1px solid #ded8e8;background:white;border-radius:12px;padding:10px 13px;min-height:44px;min-width:0}button,summary{cursor:pointer;font-weight:650}button:hover{background:#f2eafa}button.on,form button{background:#352349;color:white}aside{position:relative;isolation:isolate;background:radial-gradient(circle at 85% 0,#54376f,transparent 48%),#211932;border-radius:24px;color:white;padding:26px 5%;overflow:hidden}aside img{width:180px;position:absolute;right:5%;bottom:-7px;z-index:-1}aside div{width:62%}small,h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}small{color:#ffc5e1}h1{font-size:clamp(27px,4vw,43px);margin:3px 0 6px}progress{width:100%;height:12px;accent-color:#ff74b9}#sync{font-size:13px;font-weight:650}section{margin:12px 0;background:#ffe4ef;border-radius:16px;padding:12px 16px;flex-wrap:wrap}section:empty{display:none}section button{background:transparent;border:0;padding:0;text-align:left}nav{padding:10px 0;flex-wrap:wrap;gap:6px}nav button{flex:auto;font-size:15px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}article,details{background:white;border:1px solid #e7e1ed;border-radius:20px;overflow:hidden;box-shadow:0 4px 10px #35234905}h2,summary{display:flex;justify-content:space-between;align-items:center;font-size:21px;padding:16px;margin:0;background:#e9e2fa}h2 span,summary span{font-size:14px;letter-spacing:0}h3{padding:13px 16px 6px;color:#725488;margin:0}.winter{background:#e1f2fa;color:#285578;padding-bottom:12px}.row{border-top:1px solid #f1eef5;padding:0 8px;gap:0}.row button{border:0;text-align:left;font-weight:500;padding:12px 8px;overflow-wrap:anywhere}.check{flex:1;display:flex;align-items:center;gap:12px}.check:before{content:'';flex:none;border:2px solid #bcb2ca;border-radius:8px;width:21px;height:21px;text-align:center;line-height:21px}.done{color:#6c6375;text-decoration:line-through}.done:before{content:'✓';color:white;background:#367662;border-color:#367662;font-weight:bold}.row .more{color:#736889;text-align:center;min-width:40px}form{padding:12px;gap:6px}input{width:100%}footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}dialog{border:none;border-radius:20px;padding:20px;width:min(92%,420px)}dialog::backdrop{background:#18112c99}dialog button,dialog input{margin:6px 0}details{margin:10px 0}li{margin:6px 12px}p{padding:0 14px}#date{width:auto;font-size:14px}#grid.one{max-width:620px;margin:auto}
 @media(max-width:560px){aside img{width:34%;right:1%;bottom:4px}aside{padding:18px 16px}aside div{width:68%}nav button{padding:9px 5px;font-size:14px}section{gap:0}header{padding:12px 0}#sync{font-size:12px}strong{font-size:21px}}
+#weather{background:#fff;border-radius:18px;padding:12px 16px 6px;margin:12px 0;border:1px solid #ded8e8}#weather>div{display:flex;align-items:center;justify-content:space-between;gap:6px}#weather #days{align-items:stretch;font-size:14px;color:#44355a}#days>div{background:#f2effb;border-radius:12px;flex:1;text-align:center;padding:9px 2px;margin-top:8px}#days strong{display:block;font-size:20px}#now{font-size:14px;color:#53486a}#weather button,#weather a{font-size:14px;color:#603b82}#updated{padding:4px 0;border:0;font-weight:500}#destination{flex:none}#problem{color:#912855}@media(max-width:470px){#weather{padding:10px 8px 0}#weather #days{font-size:12px}#days strong{font-size:17px}}
 </style></head><body><main>
 <header><strong>Pack Rat</strong><span id="sync" role="status">Connecting…</span><button id="dates">Dates</button></header>
 <aside><div><small id="range"></small><h1>Weekend bags</h1><div id="count" style="width:100%"></div><progress id="bar" value="0" max="100"></progress></div><img alt="" src="/Graphics/PackRatwithLuggage.png"></aside>
-<section id="alert"></section><nav id="tabs"></nav><div id="grid"></div>
+<section id="alert"></section><div id="weather"><div><div><b id="place"></b><div id="now"></div></div><button id="destination">Change ZIP</button></div><div id="days"></div><div><button id="updated" title="Refresh weather"></button><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div></div><nav id="tabs"></nav><div id="grid"></div>
 <footer><button id="filter">Show unpacked only</button><button id="restore" hidden>Skipped items</button><button id="old">Previous trip lists</button></footer><div id="history" hidden></div>
 <dialog id="modal"></dialog></main>
 <script>
@@ -21,9 +22,9 @@ function lists(){
  let out={},winter=[10,11,12,1,2,3,4].includes(+week.slice(5,7)),special=week==='2026-12-18';
  function add(k,title,str,prefix){let list=out[k]??=[];str.split('|').forEach((label,i)=>list.push({title,label,id:k+'-'+prefix+i}))}
  for(let k of ['parker','blake','porter']){
- add(k,'Weekend basics','2 tops|Pants or leggings|Underwear|Socks|Pajamas|Hoodie or sweatshirt','b');
+ add(k,'Weekend basics','2 shirts or tops|2 pairs of pants or leggings|2 pairs of underwear|2 pairs of socks|Pajamas|Hoodie or sweatshirt','b');
  if(winter)add(k,'Winter gear','Coat|Hat|Boots|Snow pants|Mittens|Scarf','w');
- add(k,'Personal care','Toothbrush & toothpaste|Deodorant|Medications|'+({parker:'Contacts|Hairbrush|Bras|Makeup',blake:'Body wash',porter:'Hairbrush|Shampoo & conditioner'})[k],'p');
+ add(k,'Personal care','Toothbrush & toothpaste|Deodorant|Medications|'+({parker:'Contacts|Hairbrush|2 bras|Makeup',blake:'Body wash',porter:'Hairbrush|Shampoo & conditioner'})[k],'p');
  add(k,'Car bag','Phone charger|'+({parker:'Watch charger|Earbuds|MacBook & charger',blake:'Kindle',porter:'Headphones|Gaming device & charger|One stuffed animal'})[k],'c')
  }
  if(special){add('tote','Fill the tote','Puzzles|Cookie containers|Decorating supplies|Cookie cutters|Tablecloth','x');add('tote','Load the car','Put the cookie tote in the car','load');add('trip','For Blake’s parents','Property tax paperwork','tax')}
@@ -39,6 +40,7 @@ function lists(){
  return out
 }
 function render(){
+ weather();
  const groups=lists(),rows=Object.values(groups).flat(),active=rows.filter(i=>!i.hidden),done=active.filter(i=>i.checked).length;
  const day=new Date(week),fmt={month:'short',day:'numeric',timeZone:'UTC'};
  $('range').textContent=day.toLocaleDateString('en-US',fmt)+' – '+new Date(+day+172800000).toLocaleDateString('en-US',{...fmt,year:'numeric'});
@@ -117,5 +119,85 @@ $('old').onclick=async()=>{
  h.innerHTML='<h2>'+esc(d.trip)+'</h2><p>Read only · Original quantities and bag instructions</p>'+Object.values(d.lists).map(l=>group(l.title,l.items)).join('')+group('Archived',d.archived.map(a=>({text:a.listTitle+' · '+a.item.text})));
  h.scrollIntoView()}catch{h.textContent='Could not load the old lists. Close and reopen to retry.'}
 };
+const homeZip='54829',places=new Map([[homeZip,{name:'Cumberland, WI',lat:45.53,lon:-92.02}]]);
+const zipNow=()=>/^\d{5}$/.test(data['trip-zip']?.label)?data['trip-zip'].label:homeZip;
+async function weatherJSON(url){
+ const r=await fetch(url,{signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error('Service unavailable');
+ return r.json()
+}
+async function locate(zip){
+ if(places.has(zip))return places.get(zip);
+ const j=await weatherJSON('https://geocoding-api.open-meteo.com/v1/search?name='+zip+'&countryCode=US&count=10');
+ const p=j.results?.find(v=>v.country_code==='US'&&v.postcodes?.includes(zip));
+ if(!p)throw Error('ZIP not found');
+ const place={name:[p.name,p.admin1].filter(Boolean).join(', '),lat:p.latitude,lon:p.longitude};
+ places.set(zip,place);return place
+}
+function sky(n){
+ if(n==null)return '—';
+ if(n===0)return '☀️ Clear';
+ if(n<=2)return '🌤️ Partly cloudy';
+ if(n===3)return '☁️ Cloudy';
+ if(n<=48)return '🌫️ Fog';
+ if([56,57,66,67].includes(n))return '🧊 Freezing rain';
+ if(n<=55)return '🌧️ Drizzle';
+ if(n<=65||[80,81,82].includes(n))return '🌧️ Rain';
+ if(n<=86)return '❄️ Snow';
+ return '⛈️ Storms'
+}
+const temp=v=>Number.isFinite(v)?Math.round(v)+'°':'—';
+function forecastDays(d,start){
+ return ['Fri','Sat','Sun'].map((day,i)=>{
+ const date=new Date(Date.parse(start)+86400000*i),key=iso(date),n=d.time.indexOf(key);
+ const chance=d.precipitation_probability_max?.[n];
+ return '<div><b>'+day+' '+date.getUTCDate()+'</b>'+(n<0||d.temperature_2m_max[n]==null?'<br>Unavailable':'<strong>'+temp(d.temperature_2m_max[n])+' / '+temp(d.temperature_2m_min[n])+'</strong>'+sky(d.weather_code[n])+(Number.isFinite(chance)?'<br>'+Math.round(chance)+'% precip.':''))+'</div>'
+ }).join('')
+}
+let wxKey='',wxSeq=0,nextCheck=0;
+async function weather(force=false){
+ const zip=zipNow(),start=week,key=start+zip;
+ if(!force&&wxKey===key&&Date.now()<nextCheck)return;
+ const id=++wxSeq;
+ if(key!==wxKey){$('days').innerHTML='';$('place').textContent=zip;$('now').textContent=''}
+ wxKey=key;nextCheck=Date.now()+1800000;
+ $('updated').textContent='Checking weather…';
+ try{
+ const p=await locate(zip);
+ if(id!==wxSeq)return;
+ $('place').textContent=p.name+' · '+zip;
+ const j=await weatherJSON('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lon+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=auto&forecast_days=16&past_days=2');
+ if(id!==wxSeq)return;
+ const today=j.current.time.slice(0,10),end=iso(new Date(Date.parse(start)+172800000));
+ $('now').textContent='Now '+temp(j.current.temperature_2m)+'F · '+sky(j.current.weather_code);
+ $('days').innerHTML=end<today?'This weekend has passed.':start>j.daily.time.at(-1)?'Forecast available closer to your weekend.':forecastDays(j.daily,start);
+ $('updated').textContent='Checked '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
+ }catch{
+ if(id!==wxSeq)return;
+ nextCheck=Date.now()+120000;
+ $('updated').textContent='Weather unavailable · retry';
+ $('days').innerHTML='';$('now').textContent=''
+ }
+}
+$('updated').onclick=()=>weather(true);
+$('destination').onclick=()=>{
+ show('<strong>Weekend weather</strong><p>Change the destination for everyone this weekend. Anyone with the link can see the ZIP.</p><label>US ZIP code<input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="'+zipNow()+'"></label><div id="problem" role="alert"></div><button id="applyZip">Use ZIP</button> <button id="homeZip">Cumberland</button>');
+ const field=$('zip'),apply=$('applyZip');
+ field.select();
+ async function choose(z){
+ if(!/^\d{5}$/.test(z)){$('problem').textContent='Enter a five-digit US ZIP code.';return}
+ if(apply.disabled)return;
+ apply.disabled=true;field.disabled=true;$('homeZip').disabled=true;$('problem').textContent='Finding destination…';
+ try{await locate(z);
+ if(!modal.open||field!==$('zip'))return;
+ modal.close();save({id:'trip-zip',label:z})
+ }catch(e){if(field!==$('zip'))return;apply.disabled=false;field.disabled=false;$('homeZip').disabled=false;$('problem').textContent=e.message==='ZIP not found'?'ZIP not found. Check the number.':'Could not check ZIP. Try again.'}
+ }
+ apply.onclick=()=>choose(field.value.trim());
+ field.onkeydown=e=>{if(e.key==='Enter')apply.click()};
+ $('homeZip').onclick=()=>choose(homeZip)
+};
+setInterval(()=>{if(!document.hidden)weather()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();weather()}});
 if(location.hash==="#previous")$("old").click();render();refresh();setInterval(refresh,5000);window.onfocus=refresh;
 </script></body></html>
