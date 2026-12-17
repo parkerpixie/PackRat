@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pack Rat • Weekend packing</title><meta name="theme-color" content="#111111"><link rel="icon" href="/Graphics/PackRatwithLuggage.png">
-<style>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Pack Rat"><meta name="apple-mobile-web-app-capable" content="yes"><style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4fa;color:#241b33;font:16px/1.4 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:0 16px 60px}header,aside,section,nav,.row,summary,form{display:flex;align-items:center;gap:10px}header,aside,section,summary{justify-content:space-between}header{padding:18px 0}strong,h1,h2{letter-spacing:-.045em}strong{font-size:24px}button,input{font:inherit;color:inherit;border:1px solid #ded8e8;background:white;border-radius:12px;padding:10px 13px;min-height:44px;min-width:0}button,summary{cursor:pointer;font-weight:650}button:hover{background:#f2eafa}button.on,form button{background:#352349;color:white}aside{position:relative;isolation:isolate;background:radial-gradient(circle at 85% 0,#54376f,transparent 48%),#211932;border-radius:24px;color:white;padding:26px 5%;overflow:hidden}aside img{width:180px;position:absolute;right:5%;bottom:-7px;z-index:-1}aside div{width:62%}small,h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}small{color:#ffc5e1}h1{font-size:clamp(27px,4vw,43px);margin:3px 0 6px}progress{width:100%;height:12px;accent-color:#ff74b9}#sync{font-size:13px;font-weight:650}section{margin:12px 0;background:#ffe4ef;border-radius:16px;padding:12px 16px;flex-wrap:wrap}section:empty{display:none}section button{background:transparent;border:0;padding:0;text-align:left}nav{padding:10px 0;flex-wrap:wrap;gap:6px}nav button{flex:auto;font-size:15px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}article,details{background:white;border:1px solid #e7e1ed;border-radius:20px;overflow:hidden;box-shadow:0 4px 10px #35234905}h2,summary{display:flex;justify-content:space-between;align-items:center;font-size:21px;padding:16px;margin:0;background:#e9e2fa}h2 span,summary span{font-size:14px;letter-spacing:0}h3{padding:13px 16px 6px;color:#725488;margin:0}.winter{background:#e1f2fa;color:#285578;padding-bottom:12px}.row{border-top:1px solid #f1eef5;padding:0 8px;gap:0}.row button{border:0;text-align:left;font-weight:500;padding:12px 8px;overflow-wrap:anywhere}.check{flex:1;display:flex;align-items:center;gap:12px}.check:before{content:'';flex:none;border:2px solid #bcb2ca;border-radius:8px;width:21px;height:21px;text-align:center;line-height:21px}.done{color:#6c6375;text-decoration:line-through}.done:before{content:'✓';color:white;background:#367662;border-color:#367662;font-weight:bold}.row .more{color:#736889;text-align:center;min-width:40px}form{padding:12px;gap:6px}input{width:100%}footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}dialog{border:none;border-radius:20px;padding:20px;width:min(92%,420px)}dialog::backdrop{background:#18112c99}dialog button,dialog input{margin:6px 0}details{margin:10px 0}li{margin:6px 12px}p{padding:0 14px}#date{width:auto;font-size:14px}#grid.one{max-width:620px;margin:auto}
 @media(max-width:560px){aside img{width:34%;right:1%;bottom:4px}aside{padding:18px 16px}aside div{width:68%}nav button{padding:9px 5px;font-size:14px}section{gap:0}header{padding:12px 0}#sync{font-size:12px}strong{font-size:21px}}
 #weather{background:#fff;border-radius:18px;padding:12px 16px 6px;margin:12px 0;border:1px solid #ded8e8}#weather>div{display:flex;align-items:center;justify-content:space-between;gap:6px}#weather #days{align-items:stretch;font-size:14px;color:#44355a}#days>div{background:#f2effb;border-radius:12px;flex:1;text-align:center;padding:9px 2px;margin-top:8px}#days strong{display:block;font-size:20px}#now{font-size:14px;color:#53486a}#weather button,#weather a{font-size:14px;color:#603b82}#updated{padding:4px 0;border:0;font-weight:500}#destination{flex:none}#problem{color:#912855}@media(max-width:470px){#weather{padding:10px 8px 0}#weather #days{font-size:12px}#days strong{font-size:17px}}
@@ -38,12 +38,32 @@ h3 img{width:26px;height:26px;object-fit:contain}
 @media(max-width:800px){#tabs button{flex-direction:column;gap:4px}aside{background-size:auto 100%;min-height:165px}aside div{width:55%}}
 @media(max-width:580px){main{padding:0 10px 40px}header{gap:6px}header strong{font-size:13px;letter-spacing:1px}header img{width:34px;height:38px}header button{font-size:13px;padding:7px 10px}#sync{font-size:11px}aside{min-height:145px;padding:15px 12px;background-size:130% auto;background-position:right bottom}aside div{width:53%}aside h1{font-size:24px}aside small{font-size:10px}#count{font-size:13px}#tabs{gap:4px}#tabs button{font-size:13px;padding:10px 0;border-radius:12px}#tabs em{font-size:11px}.dial{width:45px;height:45px}.dial b{font-size:12px}#tools strong{font-size:18px}#filter{font-size:13px;padding:8px}#weather{margin:8px 0}}
 #editTitle{background:none;color:white;font:inherit;letter-spacing:inherit;line-height:1.1;text-align:left;border:0;padding:0;overflow-wrap:anywhere;max-width:100%}#editTitle:hover,#editTitle:focus-visible{color:#ff94c8}#editTitle span:last-child{font:600 14px system-ui;letter-spacing:0;color:#ff94c8;white-space:nowrap;display:inline-block}#weekPreview{display:block;background:#ffe3f1;padding:12px;border-radius:12px;margin:12px 0;font-weight:700}#saveTitle{background:#171618;color:white}#count{font-size:15px}
+#installGuide{padding:0;width:min(94vw,460px);max-height:90dvh;color:#19171b}
+#installGuide::backdrop{background:#0b050ece}
+#guideTop{display:flex;align-items:center;gap:12px;background:#101010;color:white;padding:16px}
+#guideTop img{width:68px;height:75px;object-fit:contain}
+#guideTop h2{padding:0;background:none;min-height:0;font-size:24px}
+#guideBody{padding:14px 18px 18px}
+#guideBody p{padding:0;margin:0 0 10px;font-size:15px}
+#guideBody select{display:block;width:100%;background:#fff1f7;color:#221e20;border-radius:12px;border:1px solid #eabacf;padding:11px;font:inherit;font-weight:650;margin:5px 0}
+#guideBody ol{padding-left:21px;margin:12px 0}
+#guideBody li{margin:9px 0}#guideBody li::marker{color:#b01060;font-weight:750}
+#guideBody button{font-weight:bold;margin:3px 0}
+#installNow{width:100%;background:#ff67af;border:0;color:black}
+#guideActions{display:flex;gap:8px}#guideActions button{flex:1}#savedApp{background:#141214;color:white}
 </style></head><body><main>
 <header><strong><img src="/Graphics/PackRatwithLuggage.png" alt="">Pack <span>Rat</span></strong><span id="sync" role="status">Connecting…</span><button id="dates">Dates</button></header>
 <aside><div><small id="range"></small><h1><button id="editTitle" type="button"><span id="headline"></span> <span>✎ Edit</span></button></h1><div id="count" style="width:100%"></div><progress id="bar" value="0" max="100"></progress></div></aside><nav id="tabs" aria-label="Filter packing progress"></nav>
 <section id="alert"></section><div id="weather"><div><div><b id="place"></b><div id="now"></div></div><button id="destination">Change ZIP</button></div><div id="days"></div><div><button id="updated" title="Refresh weather"></button><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div></div><div id="tools"><strong id="scope"></strong><button id="filter">Show unpacked only</button></div><div id="grid"></div>
-<footer><button id="restore" hidden>Skipped items</button><button id="old">Previous trip lists</button></footer><div id="history" hidden></div>
-<dialog id="modal"></dialog></main>
+<footer><button id="saveApp">Save Pack Rat</button><button id="restore" hidden>Skipped items</button><button id="old">Previous trip lists</button></footer><div id="history" hidden></div>
+<dialog id="modal"></dialog><dialog id="installGuide" aria-labelledby="guideTitle">
+<div id="guideTop"><img src="/Graphics/PackRatwithLuggage.png" alt=""><div><small>Pack Rat</small><h2 id="guideTitle">Save Pack Rat</h2></div></div>
+<div id="guideBody"><p>Keep the family packing list one tap away. The same icon works every weekend.</p>
+<label>Choose your device<select id="platform">
+<option value="ios">iPhone or iPad · Safari</option><option value="android">Android · Chrome</option><option value="chrome">Computer · Chrome</option><option value="edge">Windows · Edge</option><option value="mac">Mac · Safari</option></select></label>
+<ol id="steps" aria-live="polite"></ol><button id="installNow" hidden>Install Pack Rat</button>
+<div id="guideActions"><button id="skipGuide">Not now</button><button id="savedApp">I saved it</button></div>
+</div></dialog></main>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const names={parker:'Parker',blake:'Blake',porter:'Porter',tote:'Cookie tote',trip:'This weekend',car:'Car',door:'Before leaving'};
@@ -260,4 +280,38 @@ $('destination').onclick=()=>{
 setInterval(()=>{if(!document.hidden)weather()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();weather()}});
 if(location.hash==="#previous")$("old").click();render();refresh();setInterval(refresh,5000);window.onfocus=refresh;
+</script><script>
+(()=>{
+const el=id=>document.getElementById(id),guide=el('installGuide'),platform=el('platform'),install=el('installNow'),key='packrat:shortcut-guide:1';
+const ua=navigator.userAgent,standalone=()=>navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+const instructions={
+ ios:['Open this page in <b>Safari</b>. Tap <b>Share</b> (the square with an up arrow). You may need to open the page menu first.','Scroll to <b>Add to Home Screen</b>. If it’s missing, look under <b>Edit Actions</b>.','Turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.'],
+ android:['Open this page in <b>Chrome</b>. Tap <b>⋮</b> at the top right.','Tap <b>Add to Home screen</b>.','Choose <b>Install</b> or <b>Create shortcut</b> and confirm.'],
+ chrome:['Open this page in <b>Chrome</b>. Click <b>⋮</b> at the top right.','Choose <b>Cast, save, and share</b>, then <b>Create shortcut</b>.','Name it <b>Pack Rat</b> and click <b>Create</b>. On Windows, you can also drag the site icon beside the address onto your desktop.'],
+ edge:['Open this page in <b>Edge</b> and click <b>…</b>.','Under <b>Apps</b>, choose <b>Install this site as an app</b> and confirm. Apps may be under <b>More tools</b>.','Open <b>edge://apps</b>. Select <b>Details</b> for Pack Rat and choose <b>Create Desktop shortcut</b>.'],
+ mac:['Open this page in <b>Safari</b>.','For a desktop shortcut, drag the website address onto your desktop.','For a Dock icon, click <b>Share</b>, choose <b>Add to Dock</b> and click <b>Add</b>.']
+};
+const device=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Edg\//.test(ua)&&/Windows/.test(ua)?'edge':/Mac/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Edg/.test(ua)?'mac':'chrome';
+let promptEvent;
+function update(){
+ el('steps').innerHTML=instructions[platform.value].map(step=>'<li>'+step+'</li>').join('');
+ install.hidden=!promptEvent||device!==platform.value||standalone()
+}
+function openGuide(){platform.value=device;update();guide.showModal()}
+function remember(){try{localStorage.setItem(key,'seen')}catch{}}
+function closeGuide(){remember();if(guide.open)guide.close()}
+el('saveApp').onclick=openGuide;
+platform.onchange=update;
+el('skipGuide').onclick=el('savedApp').onclick=closeGuide;
+guide.oncancel=remember;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;update()});
+window.addEventListener('appinstalled',()=>{promptEvent=null;closeGuide()});
+install.onclick=async()=>{
+ const event=promptEvent;if(!event)return;
+ promptEvent=null;install.hidden=true;
+ try{await event.prompt();if((await event.userChoice).outcome==='accepted')closeGuide()}catch{update()}
+};
+let seen=false;try{seen=!!localStorage.getItem(key)}catch{}
+if(!seen&&!standalone()&&location.hash!=='#previous')openGuide()
+})();
 </script></body></html>
