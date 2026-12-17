@@ -1,6 +1,6 @@
 {
-  "name": "PackRat",
-  "short_name": "PackRat",
+  "name": "Pack Rat",
+  "short_name": "Pack Rat",
   "description": "The Talbot family shared packing dashboard.",
   "start_url": "/",
   "scope": "/",
@@ -10,13 +10,13 @@
   "icons": [
     {
       "src": "/icon-192.png",
-      "sizes": "192x192",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "/icon-512.png",
-      "sizes": "512x512",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any maskable"
     }
