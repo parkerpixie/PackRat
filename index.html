@@ -1,15 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pack Rat • Weekend packing</title><meta name="theme-color" content="#211932"><link rel="icon" href="/Graphics/PackRatwithLuggage.png">
+<title>Pack Rat • Weekend packing</title><meta name="theme-color" content="#111111"><link rel="icon" href="/Graphics/PackRatwithLuggage.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4fa;color:#241b33;font:16px/1.4 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:0 16px 60px}header,aside,section,nav,.row,summary,form{display:flex;align-items:center;gap:10px}header,aside,section,summary{justify-content:space-between}header{padding:18px 0}strong,h1,h2{letter-spacing:-.045em}strong{font-size:24px}button,input{font:inherit;color:inherit;border:1px solid #ded8e8;background:white;border-radius:12px;padding:10px 13px;min-height:44px;min-width:0}button,summary{cursor:pointer;font-weight:650}button:hover{background:#f2eafa}button.on,form button{background:#352349;color:white}aside{position:relative;isolation:isolate;background:radial-gradient(circle at 85% 0,#54376f,transparent 48%),#211932;border-radius:24px;color:white;padding:26px 5%;overflow:hidden}aside img{width:180px;position:absolute;right:5%;bottom:-7px;z-index:-1}aside div{width:62%}small,h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}small{color:#ffc5e1}h1{font-size:clamp(27px,4vw,43px);margin:3px 0 6px}progress{width:100%;height:12px;accent-color:#ff74b9}#sync{font-size:13px;font-weight:650}section{margin:12px 0;background:#ffe4ef;border-radius:16px;padding:12px 16px;flex-wrap:wrap}section:empty{display:none}section button{background:transparent;border:0;padding:0;text-align:left}nav{padding:10px 0;flex-wrap:wrap;gap:6px}nav button{flex:auto;font-size:15px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}article,details{background:white;border:1px solid #e7e1ed;border-radius:20px;overflow:hidden;box-shadow:0 4px 10px #35234905}h2,summary{display:flex;justify-content:space-between;align-items:center;font-size:21px;padding:16px;margin:0;background:#e9e2fa}h2 span,summary span{font-size:14px;letter-spacing:0}h3{padding:13px 16px 6px;color:#725488;margin:0}.winter{background:#e1f2fa;color:#285578;padding-bottom:12px}.row{border-top:1px solid #f1eef5;padding:0 8px;gap:0}.row button{border:0;text-align:left;font-weight:500;padding:12px 8px;overflow-wrap:anywhere}.check{flex:1;display:flex;align-items:center;gap:12px}.check:before{content:'';flex:none;border:2px solid #bcb2ca;border-radius:8px;width:21px;height:21px;text-align:center;line-height:21px}.done{color:#6c6375;text-decoration:line-through}.done:before{content:'✓';color:white;background:#367662;border-color:#367662;font-weight:bold}.row .more{color:#736889;text-align:center;min-width:40px}form{padding:12px;gap:6px}input{width:100%}footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}dialog{border:none;border-radius:20px;padding:20px;width:min(92%,420px)}dialog::backdrop{background:#18112c99}dialog button,dialog input{margin:6px 0}details{margin:10px 0}li{margin:6px 12px}p{padding:0 14px}#date{width:auto;font-size:14px}#grid.one{max-width:620px;margin:auto}
 @media(max-width:560px){aside img{width:34%;right:1%;bottom:4px}aside{padding:18px 16px}aside div{width:68%}nav button{padding:9px 5px;font-size:14px}section{gap:0}header{padding:12px 0}#sync{font-size:12px}strong{font-size:21px}}
 #weather{background:#fff;border-radius:18px;padding:12px 16px 6px;margin:12px 0;border:1px solid #ded8e8}#weather>div{display:flex;align-items:center;justify-content:space-between;gap:6px}#weather #days{align-items:stretch;font-size:14px;color:#44355a}#days>div{background:#f2effb;border-radius:12px;flex:1;text-align:center;padding:9px 2px;margin-top:8px}#days strong{display:block;font-size:20px}#now{font-size:14px;color:#53486a}#weather button,#weather a{font-size:14px;color:#603b82}#updated{padding:4px 0;border:0;font-weight:500}#destination{flex:none}#problem{color:#912855}@media(max-width:470px){#weather{padding:10px 8px 0}#weather #days{font-size:12px}#days strong{font-size:17px}}
+
+:root{--pink:#ff4fa3;--rose:#ffe3f1;--ink:#161517}
+body{background:#f6f5f6;color:var(--ink)}
+body:before{content:'';background:#111;position:absolute;top:0;left:0;width:100%;height:190px;z-index:-1}
+header{color:white;padding:10px 0 14px}header strong{display:flex;align-items:center;gap:5px;font-size:16px;letter-spacing:2px;text-transform:uppercase}header strong span,small{color:var(--pink)}header img{width:45px;height:45px;object-fit:contain}
+header button{color:white;background:#252426;border-color:#454347}header button:hover{background:#373438}
+#sync{margin-left:auto;color:#eee}
+aside{background:#000 url('/Graphics/Pack%20Rat%20App%20Long%20Banner.png') right center/cover no-repeat;padding:26px 4%;min-height:210px;border:1px solid #424045}
+aside div{width:60%}aside h1{line-height:1.15;margin:6px 0 10px}aside small{letter-spacing:.12em}
+#bar{appearance:none;border:0;border-radius:10px;overflow:hidden;background:#373538;height:10px;margin-top:14px}#bar::-webkit-progress-bar{background:#373538}#bar::-webkit-progress-value{background:var(--pink)}#bar::-moz-progress-bar{background:var(--pink)}
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 0 4px}
+#tabs button{border:1px solid #dedce0;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 4px;border-radius:18px}
+#tabs button.on{background:var(--ink);color:white;border-color:var(--ink);box-shadow:inset 0 -4px var(--pink)}
+#tabs button *{pointer-events:none}
+.dial{display:grid;place-items:center;background:conic-gradient(var(--pink) var(--p),#eae7ea 0);width:56px;height:56px;border-radius:50%}
+.dial b{display:grid;place-items:center;border-radius:50%;background:white;width:calc(100% - 10px);height:calc(100% - 10px);font-size:14px}
+.on .dial{background:conic-gradient(var(--pink) var(--p),#464347 0)}.on .dial b{background:var(--ink);color:#ff91c6}
+#tabs em{display:block;font-style:normal;font-weight:500;font-size:13px;opacity:.8}
+#weather,#grid article,details{border-color:#e2dfe1;box-shadow:0 5px 14px #17131608}
+#weather #days{color:#242023}#days>div{background:#f6f5f6}#weather button,#weather a{color:#a31458}
+section{background:var(--rose);color:#721044}
+button,input{border-color:#e1dade}button:hover{background:#fff1f8}form button,form button:hover,#applyZip,#change{background:#181719;color:white}
+h2,summary{background:#171618;color:white}h2 span,summary span{color:#ff94c8}h2{gap:8px;padding:14px 16px;min-height:66px}h2 span{margin-left:auto}
+h3,.winter{color:#8c184f;background:#fff0f7;display:flex;align-items:center;gap:6px;padding:8px 14px}
+h2 img{width:36px;height:36px;object-fit:contain}
+h3 img{width:26px;height:26px;object-fit:contain}
+#car h2{background:#000 url('/Graphics/Luna%20and%20Ozzy%20in%20Car.png') right center/auto 140px no-repeat;padding-right:80px;min-height:92px}
+#car h2 span{margin-left:6px}
+.check:before{border-color:#c7c1c5}.done:before{color:black;background:var(--pink);border-color:var(--pink)}
+#tools{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:12px 0}#tools strong{font-size:21px}#filter{font-size:14px}#filter[aria-pressed=true]{background:#181719;color:#ff91c6}
+@media(max-width:800px){#tabs button{flex-direction:column;gap:4px}aside{background-size:auto 100%;min-height:165px}aside div{width:55%}}
+@media(max-width:580px){main{padding:0 10px 40px}header{gap:6px}header strong{font-size:13px;letter-spacing:1px}header img{width:34px;height:38px}header button{font-size:13px;padding:7px 10px}#sync{font-size:11px}aside{min-height:145px;padding:15px 12px;background-size:130% auto;background-position:right bottom}aside div{width:53%}aside h1{font-size:24px}aside small{font-size:10px}#count{font-size:13px}#tabs{gap:4px}#tabs button{font-size:13px;padding:10px 0;border-radius:12px}#tabs em{font-size:11px}.dial{width:45px;height:45px}.dial b{font-size:12px}#tools strong{font-size:18px}#filter{font-size:13px;padding:8px}#weather{margin:8px 0}}
 </style></head><body><main>
-<header><strong>Pack Rat</strong><span id="sync" role="status">Connecting…</span><button id="dates">Dates</button></header>
-<aside><div><small id="range"></small><h1>Weekend bags</h1><div id="count" style="width:100%"></div><progress id="bar" value="0" max="100"></progress></div><img alt="" src="/Graphics/PackRatwithLuggage.png"></aside>
-<section id="alert"></section><div id="weather"><div><div><b id="place"></b><div id="now"></div></div><button id="destination">Change ZIP</button></div><div id="days"></div><div><button id="updated" title="Refresh weather"></button><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div></div><nav id="tabs"></nav><div id="grid"></div>
-<footer><button id="filter">Show unpacked only</button><button id="restore" hidden>Skipped items</button><button id="old">Previous trip lists</button></footer><div id="history" hidden></div>
+<header><strong><img src="/Graphics/PackRatwithLuggage.png" alt="">Pack <span>Rat</span></strong><span id="sync" role="status">Connecting…</span><button id="dates">Dates</button></header>
+<aside><div><small id="range"></small><h1 id="headline"></h1><div id="count" style="width:100%"></div><progress id="bar" value="0" max="100"></progress></div></aside><nav id="tabs" aria-label="Filter packing progress"></nav>
+<section id="alert"></section><div id="weather"><div><div><b id="place"></b><div id="now"></div></div><button id="destination">Change ZIP</button></div><div id="days"></div><div><button id="updated" title="Refresh weather"></button><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div></div><div id="tools"><strong id="scope"></strong><button id="filter">Show unpacked only</button></div><div id="grid"></div>
+<footer><button id="restore" hidden>Skipped items</button><button id="old">Previous trip lists</button></footer><div id="history" hidden></div>
 <dialog id="modal"></dialog></main>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -42,23 +74,33 @@ function lists(){
 function render(){
  weather();
  const groups=lists(),rows=Object.values(groups).flat(),active=rows.filter(i=>!i.hidden),done=active.filter(i=>i.checked).length;
+ const subset=k=>active.filter(i=>k==='all'||(k==='shared'?!labels[i.id.split('-')[0]]:i.id.startsWith(k+'-')));
+ const stats=k=>{const a=subset(k),n=a.filter(i=>i.checked).length;return {total:a.length,n,p:a.length?Math.round(n*100/a.length):0}};
+ const current=stats(tab);
+ $('headline').textContent=tab==='all'?'Weekend bags':tab==='shared'?'Shared packing':labels[tab]+'’s bag';
+ $('scope').textContent=tab==='all'?'All checklists':tab==='shared'?'Shared lists':labels[tab]+'’s list';
+ $('filter').setAttribute('aria-pressed',String(only));
  const day=new Date(week),fmt={month:'short',day:'numeric',timeZone:'UTC'};
  $('range').textContent=day.toLocaleDateString('en-US',fmt)+' – '+new Date(+day+172800000).toLocaleDateString('en-US',{...fmt,year:'numeric'});
- $('count').textContent=done+' of '+active.length+' packed · '+(active.length===done?'All set!':(active.length-done)+' left');
- $('bar').value=100*done/(active.length||1);
- $('alert').innerHTML=active.filter(i=>!i.checked&&/^(door-egg|trip-tax)/.test(i.id)).map(i=>'<button data-go="'+i.id.split('-')[0]+'">'+(i.id.startsWith('door')?'Grab last · ':'Bring · ')+esc(i.label)+' ↗</button>').join('');
+ $('count').textContent=current.total?current.n+' of '+current.total+' packed · '+(current.n===current.total?'All set!':(current.total-current.n)+' left'):'No items';
+ $('bar').value=current.p;
+  $('alert').innerHTML=active.filter(i=>!i.checked&&/^(door-egg|trip-tax)/.test(i.id)).map(i=>'<button data-go="'+i.id.split('-')[0]+'">'+(i.id.startsWith('door')?'Grab last · ':'Bring · ')+esc(i.label)+' ↗</button>').join('');
  $('restore').hidden=!rows.some(i=>i.hidden);
- $('tabs').innerHTML=Object.entries(labels).map(([k,v])=>'<button data-tab="'+k+'" class="'+(tab===k?'on':'')+'">'+v+'</button>').join('');
+ $('tabs').innerHTML=Object.entries(labels).map(([k,v])=>{
+ const {p,n,total}=stats(k);
+ return '<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'" aria-label="'+v+', '+n+' of '+total+' packed" class="'+(tab===k?'on':'')+'"><span class="dial" style="--p:'+p+'%"><b>'+p+'%</b></span><span>'+v+'<em>'+n+' / '+total+'</em></span></button>'
+ }).join('');
  let html='',drafts={};document.querySelectorAll('form input').forEach(i=>drafts[i.name]=i.value);
  $('grid').className=['all','shared'].includes(tab)?'':'one';
  for(let [k,list] of Object.entries(groups)){
  if(tab!=='all'&&tab!==k&&!(tab==='shared'&&!labels[k]))continue;
  const a=list.filter(i=>!i.hidden),b=a.filter(i=>i.checked).length;
- html+='<article id="'+k+'"><h2>'+names[k]+'<span>'+b+' / '+a.length+'</span></h2>';
+ const icon={tote:'Groccery Cart Icon',trip:'Home Icon',car:'Car with Luggage Icon',door:'Go Back - Exit Icon'}[k];
+ html+='<article id="'+k+'"><h2>'+(icon?'<img alt="" src="/Graphics/'+encodeURIComponent(icon)+'.png">':'')+names[k]+'<span>'+b+' / '+a.length+'</span></h2>';
  let last='';
  for(let i of a){
  if(only&&i.checked)continue;
- if(last!==i.title){last=i.title;html+='<h3 class="'+(last==='Winter gear'?'winter':'')+'">'+last+'</h3>'}
+ if(last!==i.title){last=i.title;html+='<h3 class="'+(last==='Winter gear'?'winter':'')+'">'+(last==='Car bag'?'<img alt="" src="/Graphics/Game%20Controller%20Icon.png">':last==='Winter gear'?'<img alt="" src="/Graphics/Hiking%20Icon.png">':'')+last+'</h3>'}
  html+='<div class="row"><button aria-pressed="'+!!i.checked+'" class="check '+(i.checked?'done':'')+'" data-check="'+i.id+'">'+esc(i.label)+'</button><button class="more" aria-label="Edit '+esc(i.label)+'" data-edit="'+i.id+'">•••</button></div>'
  }
  if(only&&b===a.length&&b)html+='<p>All packed!</p>';
